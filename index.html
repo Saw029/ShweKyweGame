@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ရွှေကျွဲ Game</title>
+<title>ရွှေကျွဲ - Shwe Kywe</title>
 
 <style>
 * {
@@ -13,63 +13,105 @@
 
 body {
     margin: 0;
-    background: #310000;
-    color: #ffd700;
+    color: #ffe9a0;
+    background:
+        radial-gradient(ellipse at top, #8b2707, #300000 75%);
     font-family: Arial, sans-serif;
 }
 
 header {
     text-align: center;
     padding: 25px 10px;
-    background: #650000;
-    border-bottom: 3px solid #d4af37;
+    background: linear-gradient(135deg,#450000,#a34b08,#450000);
+    border-bottom: 3px solid #f6d36b;
 }
 
 header h1 {
-    font-size: 34px;
     margin: 0;
+    color: #ffdf70;
+    font-size: 36px;
+    text-shadow: 0 0 12px #ffb900;
+}
+
+header p {
+    letter-spacing: 4px;
+    color: #f9dca0;
 }
 
 .coins {
+    margin: 18px;
+    padding: 17px;
     text-align: center;
-    margin: 20px;
-    padding: 18px;
-    background: #790b0b;
-    border: 2px solid #d4af37;
+    border: 2px solid #e8bd54;
     border-radius: 15px;
+    background: linear-gradient(135deg,#6b0900,#a42a08);
     font-size: 20px;
+    font-weight: bold;
 }
 
 h2 {
     text-align: center;
+    color: #ffdc72;
+    margin: 25px 5px;
 }
 
 .rooms {
-    padding: 15px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
 }
 
 .room {
-    background: #720000;
-    border: 2px solid #d4af37;
+    min-height: 205px;
+    text-align: center;
+    padding: 18px 10px;
+    border: 2px solid #e5bd54;
     border-radius: 15px;
-    padding: 20px;
-    margin-bottom: 15px;
+    background:
+        linear-gradient(160deg,#a44b10,#5a0800 60%,#350000);
+    box-shadow: 0 5px 15px #160000;
+}
+
+.door {
+    font-size: 42px;
+    margin: 5px;
 }
 
 .room h3 {
-    font-size: 22px;
-    margin-top: 0;
+    color: #ffdc72;
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+.room p {
+    font-size: 13px;
+    color: #ffe8b1;
 }
 
 button {
     width: 100%;
-    padding: 14px;
-    background: #ffd700;
-    color: #480000;
-    font-size: 17px;
+    padding: 12px 5px;
+    margin-top: 8px;
+    border: 1px solid #fff0a4;
+    border-radius: 9px;
+    background: linear-gradient(#ffe58a,#c58b20);
+    color: #4b1000;
     font-weight: bold;
-    border: none;
-    border-radius: 10px;
+    font-size: 13px;
+}
+
+button:disabled {
+    background: #777;
+    color: #ddd;
+    border-color: #999;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #d8b66d;
+    font-size: 12px;
 }
 </style>
 </head>
@@ -82,61 +124,69 @@ button {
 </header>
 
 <div class="coins">
-    🪙 MY COINS : 2,500
+    🪙 MY COINS : <span id="coins">2,500</span>
 </div>
 
-<h2>အခန်းရွေးချယ်ပါ</h2>
+<h2>👑 ရွှေနန်းတော် အခန်းများ 👑</h2>
 
 <div class="rooms">
 
     <div class="room">
+        <div class="door">🏛️</div>
         <h3>ROOM 01</h3>
-        <p>ဝင်ကြေး - 100 Coins</p>
-        <p>ကစားသမား - 12 / 40</p>
-        <button onclick="enterRoom(100)">
+        <p>ဝင်ကြေး 100 Coins</p>
+        <p>12 / 40 Players</p>
+        <button onclick="enterRoom(100,'ROOM 01')">
             ENTER ROOM
         </button>
     </div>
 
     <div class="room">
+        <div class="door">🏛️</div>
         <h3>ROOM 02</h3>
-        <p>ဝင်ကြေး - 500 Coins</p>
-        <p>ကစားသမား - 20 / 40</p>
-        <button onclick="enterRoom(500)">
+        <p>ဝင်ကြေး 500 Coins</p>
+        <p>20 / 40 Players</p>
+        <button onclick="enterRoom(500,'ROOM 02')">
             ENTER ROOM
         </button>
     </div>
 
     <div class="room">
+        <div class="door">🏛️</div>
         <h3>ROOM 03</h3>
-        <p>ဝင်ကြေး - 1,000 Coins</p>
-        <p>ကစားသမား - 25 / 40</p>
-        <button onclick="enterRoom(1000)">
+        <p>ဝင်ကြေး 1,000 Coins</p>
+        <p>25 / 40 Players</p>
+        <button onclick="enterRoom(1000,'ROOM 03')">
             ENTER ROOM
         </button>
     </div>
 
     <div class="room">
+        <div class="door">👑</div>
         <h3>VIP ROOM</h3>
-        <p>ဝင်ကြေး - 5,000 Coins</p>
-        <p>ကစားသမား - 10 / 40</p>
-        <button onclick="enterRoom(5000)">
+        <p>ဝင်ကြေး 5,000 Coins</p>
+        <p>10 / 40 Players</p>
+        <button onclick="enterRoom(5000,'VIP ROOM')">
             ENTER ROOM
         </button>
     </div>
 
 </div>
 
+<footer>
+    SHWE KYWE GAME © 2026
+</footer>
+
 <script>
 let coins = 2500;
 
-function enterRoom(fee) {
+function enterRoom(fee, name) {
     if (coins < fee) {
         alert("Coins မလုံလောက်ပါ။");
         return;
     }
 
-    alert("အခန်းထဲ ဝင်ရန် ပြင်ဆင်နေပါသည်။");
+    alert(name + " ကို ရွေးချယ်လိုက်ပါပြီ။");
 }
 </script>
 
