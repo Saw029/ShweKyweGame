@@ -1,1 +1,201 @@
 
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ရွှေကျွဲ | Shwe Kywe</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:linear-gradient(160deg,#250300,#4c1000);
+ color:#fff;
+ font-family:Arial,sans-serif;
+ text-align:center;
+ min-height:100vh;
+}
+header{
+ background:linear-gradient(120deg,#8b0000,#e6a900);
+ padding:22px 10px;
+ border-bottom:3px solid #ffd76a;
+ box-shadow:0 4px 15px #0008;
+}
+h1{font-size:34px;margin:0;color:#fff3c0}
+header p{margin:7px 0 0;letter-spacing:3px}
+.coins{
+ margin:18px auto;
+ padding:15px;
+ max-width:350px;
+ border:1px solid gold;
+ border-radius:14px;
+ background:#542000;
+ font-size:20px;
+}
+.panel{
+ max-width:600px;
+ margin:15px auto;
+ padding:15px;
+}
+button{
+ background:linear-gradient(120deg,#a90000,#d99b00);
+ color:white;
+ border:1px solid gold;
+ padding:13px 18px;
+ border-radius:10px;
+ font-size:16px;
+ font-weight:bold;
+ margin:5px;
+ cursor:pointer;
+}
+button:disabled{opacity:.55}
+.rooms{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+.room{
+ padding:25px 8px;
+ min-height:90px;
+}
+.seats{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:8px;
+ margin:15px auto;
+}
+.seat{
+ margin:0;
+ padding:12px 2px;
+ min-height:72px;
+ font-size:12px;
+ overflow-wrap:anywhere;
+}
+.seat.occupied{
+ background:linear-gradient(120deg,#671000,#9b3300);
+}
+.info{
+ color:#ffdc83;
+ font-size:14px;
+}
+#game{display:none}
+footer{
+ padding:25px;
+ color:#bba58b;
+ font-size:12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🐃 ရွှေကျွဲ 🐃</h1>
+<p>SHWE KYWE GAME</p>
+</header>
+
+<div class="coins">
+🪙 My Coins: <b id="coins">1000</b>
+</div>
+
+<section id="home" class="panel">
+<h2>Game Room ရွေးချယ်ပါ</h2>
+<p class="info">မိမိကစားလိုသော Room ကို ရွေးချယ်ပါ</p>
+<div class="rooms">
+<button class="room" onclick="enterRoom('Room 1')">
+🏆 Room 1
+</button>
+<button class="room" onclick="enterRoom('Room 2')">
+🏆 Room 2
+</button>
+<button class="room" onclick="enterRoom('Room 3')">
+🏆 Room 3
+</button>
+<button class="room" onclick="enterRoom('Room 4')">
+🏆 Room 4
+</button>
+</div>
+</section>
+
+<section id="game" class="panel">
+<h2 id="roomName">Room 1</h2>
+<p class="info">Player Seat (40)</p>
+<div id="seats" class="seats"></div>
+<p class="info">Seat ဝင်ခ 100 Coins</p>
+<button onclick="goHome()">⬅ Back to Rooms</button>
+</section>
+
+<footer>
+SHWE KYWE GAME © 2026
+</footer>
+
+<script>
+let coins=1000;
+let currentRoom="";
+let mySeat=null;
+let occupied={};
+
+function enterRoom(room){
+ currentRoom=room;
+ document.getElementById("roomName").innerText=room;
+ document.getElementById("home").style.display="none";
+ document.getElementById("game").style.display="block";
+ showSeats();
+}
+
+function showSeats(){
+ const area=document.getElementById("seats");
+ area.innerHTML="";
+
+ for(let i=1;i<=40;i++){
+  const key=currentRoom+"-"+i;
+  const taken=occupied[key];
+  const seat=document.createElement("button");
+
+  seat.className="seat"+(taken?" occupied":"");
+
+  if(taken){
+   seat.innerHTML="👩<br>Player";
+   seat.disabled=true;
+  }else{
+   seat.innerHTML="🪑<br>Seat "+i;
+   seat.onclick=()=>sit(key,i);
+  }
+
+  area.appendChild(seat);
+ }
+}
+
+function sit(key,num){
+ if(coins<100){
+  alert("Coin မလုံလောက်ပါ။");
+  return;
+ }
+
+ if(mySeat){
+  alert("အရင် Seat ကနေ ထွက်ပါ။");
+  return;
+ }
+
+ coins-=100;
+ document.getElementById("coins").innerText=coins;
+
+ occupied[key]="me";
+ mySeat=key;
+
+ showSeats();
+ alert("Seat "+num+" ဝင်ရောက်ပြီးပါပြီ။");
+}
+
+function goHome(){
+ if(mySeat){
+  occupied[mySeat]=null;
+  mySeat=null;
+ }
+ document.getElementById("game").style.display="none";
+ document.getElementById("home").style.display="block";
+}
+</script>
+
+</body>
+</html>
