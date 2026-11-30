@@ -7,186 +7,211 @@
 <title>ရွှေကျွဲ - Shwe Kywe</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;color:#ffe9a0;
+ background:radial-gradient(ellipse at top,#8b2707,#300000 75%);
+ font-family:Arial,sans-serif;
 }
-
-body {
-    margin: 0;
-    color: #ffe9a0;
-    background:
-        radial-gradient(ellipse at top, #8b2707, #300000 75%);
-    font-family: Arial, sans-serif;
+header{
+ text-align:center;padding:20px 10px;
+ background:linear-gradient(135deg,#450000,#a34b08,#450000);
+ border-bottom:3px solid #f6d36b;
 }
-
-header {
-    text-align: center;
-    padding: 25px 10px;
-    background: linear-gradient(135deg,#450000,#a34b08,#450000);
-    border-bottom: 3px solid #f6d36b;
+header h1{margin:0;color:#ffdf70;font-size:34px}
+header p{letter-spacing:4px}
+.coins{
+ margin:15px;padding:15px;text-align:center;
+ border:2px solid #e8bd54;border-radius:15px;
+ background:linear-gradient(135deg,#6b0900,#a42a08);
+ font-size:20px;font-weight:bold;
 }
-
-header h1 {
-    margin: 0;
-    color: #ffdf70;
-    font-size: 36px;
-    text-shadow: 0 0 12px #ffb900;
+h2{text-align:center;color:#ffdc72}
+.rooms{
+ padding:12px;display:grid;
+ grid-template-columns:1fr 1fr;gap:14px;
 }
-
-header p {
-    letter-spacing: 4px;
-    color: #f9dca0;
+.room{
+ min-height:190px;text-align:center;padding:15px 8px;
+ border:2px solid #e5bd54;border-radius:15px;
+ background:linear-gradient(160deg,#a44b10,#5a0800 60%,#350000);
 }
-
-.coins {
-    margin: 18px;
-    padding: 17px;
-    text-align: center;
-    border: 2px solid #e8bd54;
-    border-radius: 15px;
-    background: linear-gradient(135deg,#6b0900,#a42a08);
-    font-size: 20px;
-    font-weight: bold;
+.door{font-size:40px}
+button{
+ width:100%;padding:12px;margin-top:8px;
+ border:1px solid #fff0a4;border-radius:9px;
+ background:linear-gradient(#ffe58a,#c58b20);
+ color:#4b1000;font-weight:bold;
 }
-
-h2 {
-    text-align: center;
-    color: #ffdc72;
-    margin: 25px 5px;
+button:disabled{background:#777;color:#ddd}
+#gameRoom{display:none;padding:12px}
+.roomTitle{text-align:center;color:#ffdc72}
+.seats{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:9px;
 }
-
-.rooms {
-    padding: 12px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+.seat{
+ min-height:85px;border:1px solid #d9ad45;
+ border-radius:10px;background:#521000;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ font-size:13px;padding:5px;
 }
-
-.room {
-    min-height: 205px;
-    text-align: center;
-    padding: 18px 10px;
-    border: 2px solid #e5bd54;
-    border-radius: 15px;
-    background:
-        linear-gradient(160deg,#a44b10,#5a0800 60%,#350000);
-    box-shadow: 0 5px 15px #160000;
+.seat.occupied{background:#74300b;color:#ffe9a0}
+.seat.mine{border:2px solid #fff17b;background:#a34b08}
+.avatar{font-size:27px}
+.back{
+ display:block;width:auto;margin:15px auto;
+ padding:12px 30px;
 }
-
-.door {
-    font-size: 42px;
-    margin: 5px;
-}
-
-.room h3 {
-    color: #ffdc72;
-    font-size: 18px;
-    margin: 8px 0;
-}
-
-.room p {
-    font-size: 13px;
-    color: #ffe8b1;
-}
-
-button {
-    width: 100%;
-    padding: 12px 5px;
-    margin-top: 8px;
-    border: 1px solid #fff0a4;
-    border-radius: 9px;
-    background: linear-gradient(#ffe58a,#c58b20);
-    color: #4b1000;
-    font-weight: bold;
-    font-size: 13px;
-}
-
-button:disabled {
-    background: #777;
-    color: #ddd;
-    border-color: #999;
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #d8b66d;
-    font-size: 12px;
-}
+footer{text-align:center;padding:20px;color:#d8b66d}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>🐃 ရွှေကျွဲ 🐃</h1>
-    <p>SHWE KYWE GAME</p>
+<h1>🐃 ရွှေကျွဲ 🐃</h1>
+<p>SHWE KYWE GAME</p>
 </header>
 
 <div class="coins">
-    🪙 MY COINS : <span id="coins">2,500</span>
+🪙 MY COINS : <span id="coins">2,500</span>
 </div>
 
+<div id="roomList">
 <h2>👑 ရွှေနန်းတော် အခန်းများ 👑</h2>
-
 <div class="rooms">
 
-    <div class="room">
-        <div class="door">🏛️</div>
-        <h3>ROOM 01</h3>
-        <p>ဝင်ကြေး 100 Coins</p>
-        <p>12 / 40 Players</p>
-        <button onclick="enterRoom(100,'ROOM 01')">
-            ENTER ROOM
-        </button>
-    </div>
-
-    <div class="room">
-        <div class="door">🏛️</div>
-        <h3>ROOM 02</h3>
-        <p>ဝင်ကြေး 500 Coins</p>
-        <p>20 / 40 Players</p>
-        <button onclick="enterRoom(500,'ROOM 02')">
-            ENTER ROOM
-        </button>
-    </div>
-
-    <div class="room">
-        <div class="door">🏛️</div>
-        <h3>ROOM 03</h3>
-        <p>ဝင်ကြေး 1,000 Coins</p>
-        <p>25 / 40 Players</p>
-        <button onclick="enterRoom(1000,'ROOM 03')">
-            ENTER ROOM
-        </button>
-    </div>
-
-    <div class="room">
-        <div class="door">👑</div>
-        <h3>VIP ROOM</h3>
-        <p>ဝင်ကြေး 5,000 Coins</p>
-        <p>10 / 40 Players</p>
-        <button onclick="enterRoom(5000,'VIP ROOM')">
-            ENTER ROOM
-        </button>
-    </div>
-
+<div class="room">
+<div class="door">🏛️</div>
+<h3>ROOM 01</h3>
+<p>ဝင်ကြေး 100 Coins</p>
+<button onclick="enterRoom(100,'ROOM 01',12)">ENTER ROOM</button>
 </div>
 
-<footer>
-    SHWE KYWE GAME © 2026
-</footer>
+<div class="room">
+<div class="door">🏛️</div>
+<h3>ROOM 02</h3>
+<p>ဝင်ကြေး 500 Coins</p>
+<button onclick="enterRoom(500,'ROOM 02',20)">ENTER ROOM</button>
+</div>
+
+<div class="room">
+<div class="door">🏛️</div>
+<h3>ROOM 03</h3>
+<p>ဝင်ကြေး 1,000 Coins</p>
+<button onclick="enterRoom(1000,'ROOM 03',25)">ENTER ROOM</button>
+</div>
+
+<div class="room">
+<div class="door">👑</div>
+<h3>VIP ROOM</h3>
+<p>ဝင်ကြေး 5,000 Coins</p>
+<button onclick="enterRoom(5000,'VIP ROOM',10)">ENTER ROOM</button>
+</div>
+
+</div>
+</div>
+
+<div id="gameRoom">
+<h2 class="roomTitle" id="currentRoom">ROOM 01</h2>
+<p style="text-align:center">🐃 ရွှေကျွဲ ကစားခန်း</p>
+<p style="text-align:center" id="playerCount"></p>
+
+<div class="seats" id="seatList"></div>
+
+<button class="back" onclick="backToRooms()">⬅ အခန်းများသို့ ပြန်သွားမည်</button>
+</div>
+
+<footer>SHWE KYWE GAME © 2026</footer>
 
 <script>
 let coins = 2500;
+let currentFee = 0;
+let mySeat = null;
+let occupiedSeats = [];
+let currentName = "";
 
-function enterRoom(fee, name) {
-    if (coins < fee) {
-        alert("Coins မလုံလောက်ပါ။");
-        return;
-    }
+function updateCoins(){
+ document.getElementById("coins").textContent =
+ coins.toLocaleString();
+}
 
-    alert(name + " ကို ရွေးချယ်လိုက်ပါပြီ။");
+function enterRoom(fee,name,occupied){
+ if(coins < fee){
+  alert("Coins မလုံလောက်ပါ။");
+  return;
+ }
+
+ coins -= fee;
+ updateCoins();
+
+ currentFee = fee;
+ currentName = name;
+ mySeat = null;
+
+ occupiedSeats = [];
+ for(let i=1;i<=occupied;i++){
+  occupiedSeats.push(i);
+ }
+
+ document.getElementById("roomList").style.display="none";
+ document.getElementById("gameRoom").style.display="block";
+
+ document.getElementById("currentRoom").textContent=name;
+ renderSeats();
+}
+
+function renderSeats(){
+ let html="";
+
+ for(let i=1;i<=40;i++){
+  let occupied=occupiedSeats.includes(i);
+  let mine=mySeat===i;
+
+  html+=`
+  <div class="seat ${occupied?'occupied':''} ${mine?'mine':''}"
+       ${!occupied&&!mine?'onclick="takeSeat('+i+')"':''}>
+   <div class="avatar">${occupied?'👩':mine?'👩':'🪑'}</div>
+   <div>SEAT ${String(i).padStart(2,'0')}</div>
+   <div>${occupied?'ကစားနေသည်':mine?'သင့်ထိုင်ခုံ':'လွတ်နေသည်'}</div>
+  </div>`;
+ }
+
+ document.getElementById("seatList").innerHTML=html;
+
+ document.getElementById("playerCount").textContent=
+ occupiedSeats.length+"/40 Players";
+}
+
+function takeSeat(number){
+ if(mySeat!==null){
+  alert("သင် ထိုင်ခုံတစ်ခု ရွေးပြီးပါပြီ။");
+  return;
+ }
+
+ if(occupiedSeats.includes(number))return;
+
+ mySeat=number;
+ occupiedSeats.push(number);
+
+ renderSeats();
+ alert("SEAT "+number+" တွင် ထိုင်ခုံယူပြီးပါပြီ။");
+}
+
+function backToRooms(){
+ if(mySeat!==null){
+  occupiedSeats=occupiedSeats.filter(s=>s!==mySeat);
+  mySeat=null;
+ }
+
+ coins+=currentFee;
+ updateCoins();
+
+ document.getElementById("gameRoom").style.display="none";
+ document.getElementById("roomList").style.display="block";
 }
 </script>
 
