@@ -180,18 +180,29 @@ function takeSeat(number){
  renderSeats();
 }
  
+
 function startGame(){
  if(mySeat === null){
   alert("ထိုင်ခုံအရင်ရွေးချယ်ပါ။");
   return;
  }
- document.getElementById("seatPage").classList.add("hidden");
- document.getElementById("gamePage").classList.remove("hidden");
- document.getElementById("gameRoomTitle").textContent = currentRoom;
- document.getElementById("playerInfo").textContent = currentRoom+" / ထိုင်ခုံ "+mySeat;
- document.getElementById("gameMessage").textContent = "ဂိမ်းစတင်ရန် အသင့်ဖြစ်ပါပြီ။";
-}
 
+ const seatPage = document.getElementById("seatPage");
+ const gamePage = document.getElementById("gamePage");
+
+ document.getElementById("gameRoomTitle").textContent = currentRoom;
+ document.getElementById("playerInfo").textContent =
+   currentRoom + " / ထိုင်ခုံ " + mySeat;
+
+ document.getElementById("gameMessage").textContent =
+   "ဂိမ်းစတင်ရန် အသင့်ဖြစ်ပါပြီ။";
+
+ seatPage.classList.add("hidden");
+ gamePage.classList.remove("hidden");
+
+ window.scrollTo(0,0);
+}
+ 
 function playRound(){
  document.getElementById("gameMessage").textContent = "ဂိမ်းကစားမှု စမ်းသပ်နေဆဲဖြစ်ပါတယ်။ နောက်အဆင့်မှာ ဂိမ်းစည်းမျဉ်းနဲ့ ရလဒ်စနစ် ထည့်သွင်းပါမယ်။";
 }
