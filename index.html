@@ -157,17 +157,29 @@ function renderSeats(){
  }
 }
 
+
 function takeSeat(number){
+ const roomNumber = currentRoom === "VIP ROOM"
+   ? 4 : Number(currentRoom.slice(-1));
+
  if(mySeat !== null) return;
+
+ if(occupiedSeats[roomNumber].includes(number)){
+   alert("ဒီထိုင်ခုံမှာ ကစားသူရှိနေပါတယ်။");
+   return;
+ }
+
  mySeat = number;
  selectedSeat = number;
- const roomNumber = currentRoom === "VIP ROOM" ? 4 : Number(currentRoom.slice(-1));
  occupiedSeats[roomNumber].push(number);
- document.getElementById("seatInfo").textContent = "ထိုင်ခုံ "+number+" ကို ရွေးချယ်ပြီးပါပြီ။";
+
+ document.getElementById("seatInfo").textContent =
+   "ထိုင်ခုံ "+number+" ကို ရွေးချယ်ပြီးပါပြီ။";
+
  document.getElementById("startButton").disabled = false;
  renderSeats();
 }
-
+ 
 function startGame(){
  if(mySeat === null){
   alert("ထိုင်ခုံအရင်ရွေးချယ်ပါ။");
