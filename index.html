@@ -5,223 +5,530 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ရွှေကျွဲ - Shwe Kywe</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#260707;color:#fff;font-family:Arial,sans-serif;text-align:center}
-header{background:linear-gradient(135deg,#8b0000,#e0a500);padding:18px 10px;border-bottom:3px solid #ffd75a}
+
+body{
+ margin:0;
+ background:#260707;
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
+}
+
+header{
+ background:linear-gradient(135deg,#8b0000,#e0a500);
+ padding:20px 10px;
+ border-bottom:3px solid #ffd75a;
+}
+
 h1{margin:0;color:#ffe9a0;font-size:30px}
 .subtitle{color:#fff2c2;margin-top:5px}
-.coins{margin:14px auto;padding:12px;background:#4b1608;border:1px solid #e9b949;border-radius:12px;max-width:320px;color:#ffdf65;font-size:19px}
-.page{padding:15px;max-width:900px;margin:auto}
+
+.coins{
+ margin:14px auto;
+ padding:12px;
+ background:#4b1608;
+ border:1px solid #e9b949;
+ border-radius:12px;
+ max-width:320px;
+ color:#ffdf65;
+ font-size:19px;
+}
+
+.page{
+ padding:15px;
+ max-width:900px;
+ margin:auto;
+}
+
 h2{color:#ffd45b}
-.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.room{background:linear-gradient(145deg,#791313,#3c0909);border:2px solid #d6a638;border-radius:14px;padding:18px 8px}
+
+.rooms{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+
+.room{
+ background:linear-gradient(145deg,#791313,#3c0909);
+ border:2px solid #d6a638;
+ border-radius:14px;
+ padding:18px 8px;
+}
+
 .room h3{color:#ffe18a;margin:4px}
-.room p{margin:8px 0}
-button{background:linear-gradient(135deg,#ffd45b,#c47b13);border:1px solid #fff0a0;border-radius:9px;padding:11px 17px;font-weight:bold;color:#390900;font-size:15px;cursor:pointer}
-button:disabled{opacity:.4}
-.hidden{display:none}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.back{background:#eee;color:#333}
-.seats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:20px auto}
-.seat{min-height:95px;background:linear-gradient(145deg,#a51b1b,#510909);border:2px solid #e5b84a;border-radius:13px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;box-shadow:inset 0 0 8px #f3b54b66}
-.seat:before{content:"";position:absolute;top:5px;width:45%;height:12px;border:2px solid #e6bc58;border-radius:8px;background:#7b1111}
-.seat .number{font-size:14px;color:#ffe49a;margin-top:14px}
-.seat .status{font-size:11px;margin-top:5px}
-.seat.occupied{background:#292020;border-color:#777;color:#bbb}
-.seat.mine{background:linear-gradient(145deg,#d49b24,#7b3900);border-color:#fff2a0;color:#fff}
-.seat:disabled{cursor:not-allowed}
-.info{background:#4b1608;border:1px solid #d7a63a;padding:12px;border-radius:10px;margin:12px 0}
-.gameboard{background:radial-gradient(circle,#6d1910,#250505);border:3px solid #e3b64a;border-radius:18px;padding:22px 10px;margin:20px 0}
-.game-symbols{font-size:48px;letter-spacing:8px;margin:25px 0}
-.game-action{margin:8px}
+
+button{
+ background:linear-gradient(135deg,#ffd45b,#c47b13);
+ border:1px solid #fff0a0;
+ border-radius:9px;
+ padding:11px 17px;
+ font-weight:bold;
+ color:#390900;
+ font-size:15px;
+ cursor:pointer;
+}
+
+button:disabled{
+ opacity:.4;
+ cursor:not-allowed;
+}
+
+.hidden{display:none!important}
+
+.topbar{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-bottom:15px;
+}
+
+.back{
+ background:#eee;
+ color:#333;
+}
+
+.seats{
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:10px;
+ margin:20px auto;
+}
+
+.seat{
+ min-height:95px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ background:linear-gradient(145deg,#a51b1b,#510909);
+ border:2px solid #e5b84a;
+ border-radius:13px;
+ padding:5px;
+}
+
+.seat .number{
+ font-size:14px;
+ color:#ffe49a;
+}
+
+.seat .status{
+ font-size:11px;
+ margin-top:7px;
+}
+
+.seat.occupied{
+ background:#292020;
+ border-color:#777;
+ color:#aaa;
+}
+
+.seat.mine{
+ background:linear-gradient(145deg,#d49b24,#7b3900);
+ border:3px solid #fff2a0;
+ color:white;
+}
+
+.info{
+ background:#4b1608;
+ border:1px solid #d7a63a;
+ padding:12px;
+ border-radius:10px;
+ margin:12px 0;
+}
+
+.gameboard{
+ background:radial-gradient(circle,#6d1910,#250505);
+ border:3px solid #e3b64a;
+ border-radius:18px;
+ padding:22px 10px;
+ margin:20px 0;
+}
+
+.game-symbols{
+ font-size:48px;
+ letter-spacing:8px;
+ margin:25px 0;
+}
+
 @media(max-width:480px){
- .seats{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .seats{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:7px;
+ }
  .seat{min-height:82px}
  .rooms{gap:8px}
  .room{padding:13px 5px}
 }
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>🐃 ရွှေကျွဲ 🐃</h1>
-<div class="subtitle">SHWE KYWE GAME</div>
+ <h1>🐃 ရွှေကျွဲ 🐃</h1>
+ <div class="subtitle">SHWE KYWE GAME</div>
 </header>
 
-<div class="coins">🪙 လက်ကျန် Coin : <span id="coinCount">2500</span></div>
+<div class="coins">
+ 🪙 လက်ကျန် Coin :
+ <span id="coinCount">2500</span>
+</div>
 
 <main class="page">
+
+<!-- ROOM PAGE -->
 <section id="roomPage">
-<h2>ဂိမ်းအခန်းရွေးချယ်ပါ</h2>
-<div class="rooms">
-<div class="room">
-<h3>ROOM 01</h3><p>ဝင်ကြေး 100 Coin</p><p>ကစားသူ 12 / 40</p>
-<button onclick="enterRoom(1,100)">အခန်းဝင်ရန်</button>
-</div>
-<div class="room">
-<h3>ROOM 02</h3><p>ဝင်ကြေး 500 Coin</p><p>ကစားသူ 20 / 40</p>
-<button onclick="enterRoom(2,500)">အခန်းဝင်ရန်</button>
-</div>
-<div class="room">
-<h3>ROOM 03</h3><p>ဝင်ကြေး 1000 Coin</p><p>ကစားသူ 25 / 40</p>
-<button onclick="enterRoom(3,1000)">အခန်းဝင်ရန်</button>
-</div>
-<div class="room">
-<h3>VIP ROOM</h3><p>ဝင်ကြေး 5000 Coin</p><p>ကစားသူ 10 / 40</p>
-<button onclick="enterRoom(4,5000)">အခန်းဝင်ရန်</button>
-</div>
-</div>
+ <h2>ဂိမ်းအခန်းရွေးချယ်ပါ</h2>
+
+ <div class="rooms">
+
+  <div class="room">
+   <h3>ROOM 01</h3>
+   <p>ဝင်ကြေး 100 Coin</p>
+   <p>ကစားသူ 12 / 40</p>
+   <button data-room="1">အခန်းဝင်ရန်</button>
+  </div>
+
+  <div class="room">
+   <h3>ROOM 02</h3>
+   <p>ဝင်ကြေး 500 Coin</p>
+   <p>ကစားသူ 20 / 40</p>
+   <button data-room="2">အခန်းဝင်ရန်</button>
+  </div>
+
+  <div class="room">
+   <h3>ROOM 03</h3>
+   <p>ဝင်ကြေး 1000 Coin</p>
+   <p>ကစားသူ 25 / 40</p>
+   <button data-room="3">အခန်းဝင်ရန်</button>
+  </div>
+
+  <div class="room">
+   <h3>VIP ROOM</h3>
+   <p>ဝင်ကြေး 5000 Coin</p>
+   <p>ကစားသူ 10 / 40</p>
+   <button data-room="4">အခန်းဝင်ရန်</button>
+  </div>
+
+ </div>
 </section>
 
+<!-- SEAT PAGE -->
 <section id="seatPage" class="hidden">
-<div class="topbar">
-<button class="back" onclick="backToRooms()">← အခန်းစာရင်း</button>
-<strong id="roomTitle">ROOM 01</strong>
-</div>
-<h2>ထိုင်ခုံရွေးချယ်ပါ</h2>
-<div class="info">အလွတ်ထိုင်ခုံတစ်ခုကို ရွေးချယ်ပါ။</div>
-<div id="seats" class="seats"></div>
-<div class="info" id="seatInfo">ထိုင်ခုံမရွေးရသေးပါ။</div>
-<button id="startButton" disabled onclick="startGame()">ဂိမ်းစတင်ရန်</button>
+
+ <div class="topbar">
+  <button class="back" id="backRooms1">← အခန်းစာရင်း</button>
+  <strong id="roomTitle"></strong>
+ </div>
+
+ <h2>ထိုင်ခုံရွေးချယ်ပါ</h2>
+
+ <div class="info">
+  အလွတ်ထိုင်ခုံတစ်ခုကို ရွေးချယ်ပါ။
+ </div>
+
+ <div id="seats" class="seats"></div>
+
+ <div class="info" id="seatInfo">
+  ထိုင်ခုံမရွေးရသေးပါ။
+ </div>
+
+ <button id="startButton" type="button" disabled>
+  ဂိမ်းစတင်ရန်
+ </button>
+
 </section>
 
+<!-- GAME PAGE -->
 <section id="gamePage" class="hidden">
-<div class="topbar">
-<button class="back" onclick="backToRooms()">← အခန်းထွက်ရန်</button>
-<strong id="gameRoomTitle">ROOM 01</strong>
-</div>
-<h2>🐃 ရွှေကျွဲ ဂိမ်း 🐃</h2>
-<div class="info" id="playerInfo"></div>
-<div class="gameboard">
-<h2>ဂိမ်းကစားကွင်း</h2>
-<div class="game-symbols">🐃 🐃 🐃</div>
-<p>ဂိမ်းစတင်ရန် အသင့်ဖြစ်ပါပြီ။</p>
-<button class="game-action" onclick="playRound()">ကစားမည်</button>
-<div id="gameMessage" class="info">ကစားရန် ခလုတ်ကို နှိပ်ပါ။</div>
-</div>
+
+ <div class="topbar">
+  <button class="back" id="backRooms2">← အခန်းထွက်ရန်</button>
+  <strong id="gameRoomTitle"></strong>
+ </div>
+
+ <h2>🐃 ရွှေကျွဲ ဂိမ်း 🐃</h2>
+
+ <div class="info" id="playerInfo"></div>
+
+ <div class="gameboard">
+
+  <h2>ဂိမ်းကစားကွင်း</h2>
+
+  <div class="game-symbols">
+   🐃 🐃 🐃
+  </div>
+
+  <p>ဂိမ်းစတင်ရန် အသင့်ဖြစ်ပါပြီ။</p>
+
+  <button id="playButton">
+   ကစားမည်
+  </button>
+
+  <div class="info" id="gameMessage">
+   ကစားရန် ခလုတ်ကို နှိပ်ပါ။
+  </div>
+
+ </div>
 </section>
+
 </main>
 
 <script>
+
+// GAME DATA
+
 let coins = 2500;
+let currentRoom = 0;
 let currentFee = 0;
-let currentRoom = "";
-let selectedSeat = null;
 let mySeat = null;
-let previousPage = "seatPage";
-const occupiedSeats = {};
+let gameStarted = false;
+
+const fees = {
+ 1:100,
+ 2:500,
+ 3:1000,
+ 4:5000
+};
+
+const roomNames = {
+ 1:"ROOM 01",
+ 2:"ROOM 02",
+ 3:"ROOM 03",
+ 4:"VIP ROOM"
+};
+
+const occupiedSeats = {
+ 1:Array.from({length:12},(_,i)=>i+1),
+ 2:Array.from({length:20},(_,i)=>i+1),
+ 3:Array.from({length:25},(_,i)=>i+1),
+ 4:Array.from({length:10},(_,i)=>i+1)
+};
+
+// ELEMENTS
+
+const roomPage = document.getElementById("roomPage");
+const seatPage = document.getElementById("seatPage");
+const gamePage = document.getElementById("gamePage");
+const seatsArea = document.getElementById("seats");
+const startButton = document.getElementById("startButton");
+
+// COIN UPDATE
 
 function updateCoins(){
  document.getElementById("coinCount").textContent = coins;
 }
 
-function enterRoom(number, fee){
+// PAGE CONTROL
+
+function showPage(page){
+ roomPage.classList.add("hidden");
+ seatPage.classList.add("hidden");
+ gamePage.classList.add("hidden");
+
+ page.classList.remove("hidden");
+
+ window.scrollTo(0,0);
+}
+
+// ENTER ROOM
+
+function enterRoom(number){
+
+ const fee = fees[number];
+
  if(coins < fee){
   alert("Coin မလုံလောက်ပါ။");
   return;
  }
+
  coins -= fee;
+
+ currentRoom = number;
  currentFee = fee;
- currentRoom = number === 4 ? "VIP ROOM" : "ROOM 0" + number;
- selectedSeat = null;
  mySeat = null;
- if(!occupiedSeats[number]){
-  occupiedSeats[number] = [];
-  const initial = [12,20,25,10][number-1];
-  for(let i=1;i<=initial;i++) occupiedSeats[number].push(i);
- }
- document.getElementById("roomTitle").textContent = currentRoom;
- document.getElementById("roomPage").classList.add("hidden");
- document.getElementById("gamePage").classList.add("hidden");
- document.getElementById("seatPage").classList.remove("hidden");
- document.getElementById("seatInfo").textContent = "ထိုင်ခုံမရွေးရသေးပါ။";
- document.getElementById("startButton").disabled = true;
+ gameStarted = false;
+
+ document.getElementById("roomTitle").textContent =
+  roomNames[number];
+
+ document.getElementById("seatInfo").textContent =
+  "ထိုင်ခုံမရွေးရသေးပါ။";
+
+ startButton.disabled = true;
+
  renderSeats();
  updateCoins();
+ showPage(seatPage);
 }
 
+// DISPLAY SEATS
+
 function renderSeats(){
- const number = currentRoom === "VIP ROOM" ? 4 : Number(currentRoom.slice(-1));
- const area = document.getElementById("seats");
- area.innerHTML = "";
+
+ seatsArea.innerHTML = "";
+
  for(let i=1;i<=40;i++){
-  const busy = occupiedSeats[number].includes(i);
+
+  const busy = occupiedSeats[currentRoom].includes(i);
   const mine = mySeat === i;
+
   const btn = document.createElement("button");
-  btn.className = "seat" + (busy ? " occupied" : "") + (mine ? " mine" : "");
+
+  btn.type = "button";
+  btn.className = "seat";
+
+  if(busy) btn.classList.add("occupied");
+  if(mine) btn.classList.add("mine");
+
   btn.disabled = busy && !mine;
-  btn.innerHTML = '<span class="number">ထိုင်ခုံ '+i+'</span><span class="status">'+(mine ? "သင့်ထိုင်ခုံ" : busy ? "ကစားနေသည်" : "အလွတ်")+'</span>';
-  btn.onclick = () => takeSeat(i);
-  area.appendChild(btn);
+
+  const number = document.createElement("span");
+  number.className = "number";
+  number.textContent = "ထိုင်ခုံ " + i;
+
+  const status = document.createElement("span");
+  status.className = "status";
+
+  if(mine){
+   status.textContent = "သင့်ထိုင်ခုံ";
+  }else if(busy){
+   status.textContent = "ကစားနေသည်";
+  }else{
+   status.textContent = "အလွတ်";
+  }
+
+  btn.appendChild(number);
+  btn.appendChild(status);
+
+  btn.addEventListener("click",function(){
+   takeSeat(i);
+  });
+
+  seatsArea.appendChild(btn);
  }
 }
 
+// SELECT SEAT
 
 function takeSeat(number){
- const roomNumber = currentRoom === "VIP ROOM"
-   ? 4 : Number(currentRoom.slice(-1));
 
- if(mySeat !== null) return;
+ if(mySeat !== null){
+  return;
+ }
 
- if(occupiedSeats[roomNumber].includes(number)){
-   alert("ဒီထိုင်ခုံမှာ ကစားသူရှိနေပါတယ်။");
-   return;
+ if(occupiedSeats[currentRoom].includes(number)){
+  alert("ဒီထိုင်ခုံမှာ ကစားသူရှိနေပါတယ်။");
+  return;
  }
 
  mySeat = number;
- selectedSeat = number;
- occupiedSeats[roomNumber].push(number);
 
  document.getElementById("seatInfo").textContent =
-   "ထိုင်ခုံ "+number+" ကို ရွေးချယ်ပြီးပါပြီ။";
+  "ထိုင်ခုံ " + number + " ကို ရွေးချယ်ပြီးပါပြီ။";
 
- document.getElementById("startButton").disabled = false;
+ startButton.disabled = false;
+
  renderSeats();
 }
- 
+
+// START GAME
 
 function startGame(){
+
  if(mySeat === null){
   alert("ထိုင်ခုံအရင်ရွေးချယ်ပါ။");
   return;
  }
 
- const seatPage = document.getElementById("seatPage");
- const gamePage = document.getElementById("gamePage");
+ if(occupiedSeats[currentRoom].includes(mySeat)){
+  alert("ဒီထိုင်ခုံကို အသုံးပြု၍မရတော့ပါ။");
+  mySeat = null;
+  startButton.disabled = true;
+  renderSeats();
+  return;
+ }
 
- document.getElementById("gameRoomTitle").textContent = currentRoom;
+ occupiedSeats[currentRoom].push(mySeat);
+ gameStarted = true;
+
+ document.getElementById("gameRoomTitle").textContent =
+  roomNames[currentRoom];
+
  document.getElementById("playerInfo").textContent =
-   currentRoom + " / ထိုင်ခုံ " + mySeat;
+  roomNames[currentRoom] + " / ထိုင်ခုံ " + mySeat;
 
  document.getElementById("gameMessage").textContent =
-   "ဂိမ်းစတင်ရန် အသင့်ဖြစ်ပါပြီ။";
+  "ဂိမ်းစတင်ရန် အသင့်ဖြစ်ပါပြီ။";
 
- seatPage.classList.add("hidden");
- gamePage.classList.remove("hidden");
-
- window.scrollTo(0,0);
+ showPage(gamePage);
 }
- 
+
+// PLAY GAME
+
 function playRound(){
- document.getElementById("gameMessage").textContent = "ဂိမ်းကစားမှု စမ်းသပ်နေဆဲဖြစ်ပါတယ်။ နောက်အဆင့်မှာ ဂိမ်းစည်းမျဉ်းနဲ့ ရလဒ်စနစ် ထည့်သွင်းပါမယ်။";
+
+ document.getElementById("gameMessage").textContent =
+  "ဂိမ်းကစားမှု စမ်းသပ်နေဆဲဖြစ်ပါတယ်။ နောက်အဆင့်မှာ ဂိမ်းစည်းမျဉ်းနဲ့ ရလဒ်စနစ် ထည့်သွင်းပါမယ်။";
 }
+
+// EXIT ROOM
 
 function backToRooms(){
- if(mySeat !== null){
-  const number = currentRoom === "VIP ROOM" ? 4 : Number(currentRoom.slice(-1));
-  occupiedSeats[number] = occupiedSeats[number].filter(x => x !== mySeat);
+
+ if(gameStarted && mySeat !== null){
+
+  occupiedSeats[currentRoom] =
+   occupiedSeats[currentRoom].filter(
+    seat => seat !== mySeat
+   );
  }
- if(currentFee > 0) coins += currentFee;
+
+ coins += currentFee;
+
+ currentRoom = 0;
  currentFee = 0;
  mySeat = null;
- selectedSeat = null;
- document.getElementById("seatPage").classList.add("hidden");
- document.getElementById("gamePage").classList.add("hidden");
- document.getElementById("roomPage").classList.remove("hidden");
+ gameStarted = false;
+
  updateCoins();
+ showPage(roomPage);
 }
+
+// BUTTON EVENTS
+
+document.querySelectorAll("[data-room]").forEach(button=>{
+
+ button.addEventListener("click",function(){
+
+  const number = Number(this.dataset.room);
+  enterRoom(number);
+
+ });
+
+});
+
+startButton.addEventListener("click",startGame);
+
+document.getElementById("playButton")
+ .addEventListener("click",playRound);
+
+document.getElementById("backRooms1")
+ .addEventListener("click",backToRooms);
+
+document.getElementById("backRooms2")
+ .addEventListener("click",backToRooms);
+
+// INITIALIZE
+
 updateCoins();
+
 </script>
+
 </body>
 </html>
