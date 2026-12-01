@@ -12,7 +12,7 @@
 body{
  margin:0;
  background:#260707;
- color:white;
+ color:#fff;
  font-family:Arial,sans-serif;
  text-align:center;
 }
@@ -24,6 +24,7 @@ header{
 }
 
 h1{margin:0;color:#ffe9a0;font-size:30px}
+h2{color:#ffd45b}
 .subtitle{color:#fff2c2;margin-top:5px}
 
 .coins{
@@ -42,8 +43,6 @@ h1{margin:0;color:#ffe9a0;font-size:30px}
  max-width:900px;
  margin:auto;
 }
-
-h2{color:#ffd45b}
 
 .rooms{
  display:grid;
@@ -76,7 +75,7 @@ button:disabled{
  cursor:not-allowed;
 }
 
-.hidden{display:none!important}
+[hidden]{display:none!important}
 
 .topbar{
  display:flex;
@@ -182,7 +181,9 @@ button:disabled{
 <main class="page">
 
 <!-- ROOM PAGE -->
+
 <section id="roomPage">
+
  <h2>ဂိမ်းအခန်းရွေးချယ်ပါ</h2>
 
  <div class="rooms">
@@ -190,40 +191,42 @@ button:disabled{
   <div class="room">
    <h3>ROOM 01</h3>
    <p>ဝင်ကြေး 100 Coin</p>
-   <p>ကစားသူ 12 / 40</p>
-   <button data-room="1">အခန်းဝင်ရန်</button>
+   <p id="count1">ကစားသူ 12 / 40</p>
+   <button onclick="enterRoom(1)">အခန်းဝင်ရန်</button>
   </div>
 
   <div class="room">
    <h3>ROOM 02</h3>
    <p>ဝင်ကြေး 500 Coin</p>
-   <p>ကစားသူ 20 / 40</p>
-   <button data-room="2">အခန်းဝင်ရန်</button>
+   <p id="count2">ကစားသူ 20 / 40</p>
+   <button onclick="enterRoom(2)">အခန်းဝင်ရန်</button>
   </div>
 
   <div class="room">
    <h3>ROOM 03</h3>
    <p>ဝင်ကြေး 1000 Coin</p>
-   <p>ကစားသူ 25 / 40</p>
-   <button data-room="3">အခန်းဝင်ရန်</button>
+   <p id="count3">ကစားသူ 25 / 40</p>
+   <button onclick="enterRoom(3)">အခန်းဝင်ရန်</button>
   </div>
 
   <div class="room">
    <h3>VIP ROOM</h3>
    <p>ဝင်ကြေး 5000 Coin</p>
-   <p>ကစားသူ 10 / 40</p>
-   <button data-room="4">အခန်းဝင်ရန်</button>
+   <p id="count4">ကစားသူ 10 / 40</p>
+   <button onclick="enterRoom(4)">အခန်းဝင်ရန်</button>
   </div>
 
  </div>
 </section>
 
+
 <!-- SEAT PAGE -->
-<section id="seatPage" class="hidden">
+
+<section id="seatPage" hidden>
 
  <div class="topbar">
-  <button class="back" id="backRooms1">← အခန်းစာရင်း</button>
-  <strong id="roomTitle"></strong>
+  <button class="back" onclick="backToRooms()">← အခန်းစာရင်း</button>
+  <strong id="roomTitle">ROOM 01</strong>
  </div>
 
  <h2>ထိုင်ခုံရွေးချယ်ပါ</h2>
@@ -238,17 +241,19 @@ button:disabled{
   ထိုင်ခုံမရွေးရသေးပါ။
  </div>
 
- <button id="startButton" type="button" disabled>
+ <button id="startButton" onclick="startGame()" disabled>
   ဂိမ်းစတင်ရန်
  </button>
 
 </section>
 
+
 <!-- GAME PAGE -->
-<section id="gamePage" class="hidden">
+
+<section id="gamePage" hidden>
 
  <div class="topbar">
-  <button class="back" id="backRooms2">← အခန်းထွက်ရန်</button>
+  <button class="back" onclick="backToRooms()">← အခန်းထွက်ရန်</button>
   <strong id="gameRoomTitle"></strong>
  </div>
 
@@ -264,9 +269,9 @@ button:disabled{
    🐃 🐃 🐃
   </div>
 
-  <p>ဂိမ်းစတင်ရန် အသင့်ဖြစ်ပါပြီ။</p>
+  <p>ဂိမ်းကစားရန် အသင့်ဖြစ်ပါပြီ။</p>
 
-  <button id="playButton">
+  <button onclick="playRound()">
    ကစားမည်
   </button>
 
@@ -279,28 +284,33 @@ button:disabled{
 
 </main>
 
+
 <script>
 
-// GAME DATA
+// =====================
+// GAME VARIABLES
+// =====================
 
 let coins = 2500;
+
 let currentRoom = 0;
 let currentFee = 0;
+
 let mySeat = null;
 let gameStarted = false;
-
-const fees = {
- 1:100,
- 2:500,
- 3:1000,
- 4:5000
-};
 
 const roomNames = {
  1:"ROOM 01",
  2:"ROOM 02",
  3:"ROOM 03",
  4:"VIP ROOM"
+};
+
+const fees = {
+ 1:100,
+ 2:500,
+ 3:1000,
+ 4:5000
 };
 
 const occupiedSeats = {
@@ -310,47 +320,85 @@ const occupiedSeats = {
  4:Array.from({length:10},(_,i)=>i+1)
 };
 
-// ELEMENTS
+// =====================
+// PAGE ELEMENTS
+// =====================
 
 const roomPage = document.getElementById("roomPage");
 const seatPage = document.getElementById("seatPage");
 const gamePage = document.getElementById("gamePage");
+
 const seatsArea = document.getElementById("seats");
 const startButton = document.getElementById("startButton");
 
-// COIN UPDATE
+// =====================
+// COIN SYSTEM
+// =====================
 
 function updateCoins(){
+
  document.getElementById("coinCount").textContent = coins;
+
 }
 
-// PAGE CONTROL
+// =====================
+// ROOM PLAYER COUNT
+// =====================
+
+function updateRoomCounts(){
+
+ for(let i=1;i<=4;i++){
+
+  document.getElementById("count"+i).textContent =
+   "ကစားသူ " + occupiedSeats[i].length + " / 40";
+
+ }
+
+}
+
+// =====================
+// PAGE SWITCH
+// =====================
 
 function showPage(page){
- roomPage.classList.add("hidden");
- seatPage.classList.add("hidden");
- gamePage.classList.add("hidden");
 
- page.classList.remove("hidden");
+ roomPage.hidden = true;
+ seatPage.hidden = true;
+ gamePage.hidden = true;
+
+ page.hidden = false;
 
  window.scrollTo(0,0);
+
 }
 
+// =====================
 // ENTER ROOM
+// =====================
 
 function enterRoom(number){
 
  const fee = fees[number];
 
  if(coins < fee){
+
   alert("Coin မလုံလောက်ပါ။");
   return;
+
+ }
+
+ if(occupiedSeats[number].length >= 40){
+
+  alert("ဒီအခန်းမှာ ထိုင်ခုံပြည့်နေပါပြီ။");
+  return;
+
  }
 
  coins -= fee;
 
  currentRoom = number;
  currentFee = fee;
+
  mySeat = null;
  gameStarted = false;
 
@@ -363,11 +411,17 @@ function enterRoom(number){
  startButton.disabled = true;
 
  renderSeats();
+
  updateCoins();
+ updateRoomCounts();
+
  showPage(seatPage);
+
 }
 
-// DISPLAY SEATS
+// =====================
+// SHOW 40 SEATS
+// =====================
 
 function renderSeats(){
 
@@ -383,48 +437,68 @@ function renderSeats(){
   btn.type = "button";
   btn.className = "seat";
 
-  if(busy) btn.classList.add("occupied");
-  if(mine) btn.classList.add("mine");
+  if(busy){
+   btn.classList.add("occupied");
+  }
+
+  if(mine){
+   btn.classList.add("mine");
+  }
 
   btn.disabled = busy && !mine;
 
   const number = document.createElement("span");
+
   number.className = "number";
   number.textContent = "ထိုင်ခုံ " + i;
 
   const status = document.createElement("span");
+
   status.className = "status";
 
   if(mine){
    status.textContent = "သင့်ထိုင်ခုံ";
-  }else if(busy){
+  }
+  else if(busy){
    status.textContent = "ကစားနေသည်";
-  }else{
+  }
+  else{
    status.textContent = "အလွတ်";
   }
 
   btn.appendChild(number);
   btn.appendChild(status);
 
-  btn.addEventListener("click",function(){
+  btn.onclick = function(){
+
    takeSeat(i);
-  });
+
+  };
 
   seatsArea.appendChild(btn);
+
  }
+
 }
 
-// SELECT SEAT
+// =====================
+// SELECT EMPTY SEAT
+// =====================
 
 function takeSeat(number){
 
  if(mySeat !== null){
+
+  alert("ထိုင်ခုံတစ်ခု ရွေးထားပြီးပါပြီ။");
   return;
+
  }
 
  if(occupiedSeats[currentRoom].includes(number)){
+
   alert("ဒီထိုင်ခုံမှာ ကစားသူရှိနေပါတယ်။");
   return;
+
  }
 
  mySeat = number;
@@ -435,27 +509,47 @@ function takeSeat(number){
  startButton.disabled = false;
 
  renderSeats();
+
 }
 
+// =====================
 // START GAME
+// =====================
 
 function startGame(){
 
+ // Check selected seat
+
  if(mySeat === null){
+
   alert("ထိုင်ခုံအရင်ရွေးချယ်ပါ။");
   return;
+
  }
+
+ // Check seat availability
 
  if(occupiedSeats[currentRoom].includes(mySeat)){
-  alert("ဒီထိုင်ခုံကို အသုံးပြု၍မရတော့ပါ။");
+
+  alert("ဒီထိုင်ခုံကို အခြားသူအသုံးပြုနေပါပြီ။");
+
   mySeat = null;
+
   startButton.disabled = true;
+
   renderSeats();
+
   return;
+
  }
 
+ // Reserve seat
+
  occupiedSeats[currentRoom].push(mySeat);
+
  gameStarted = true;
+
+ // Show game information
 
  document.getElementById("gameRoomTitle").textContent =
   roomNames[currentRoom];
@@ -466,67 +560,69 @@ function startGame(){
  document.getElementById("gameMessage").textContent =
   "ဂိမ်းစတင်ရန် အသင့်ဖြစ်ပါပြီ။";
 
+ updateRoomCounts();
+
+ // IMPORTANT: Switch to game page
+
  showPage(gamePage);
+
 }
 
+// =====================
 // PLAY GAME
+// =====================
 
 function playRound(){
 
  document.getElementById("gameMessage").textContent =
-  "ဂိမ်းကစားမှု စမ်းသပ်နေဆဲဖြစ်ပါတယ်။ နောက်အဆင့်မှာ ဂိမ်းစည်းမျဉ်းနဲ့ ရလဒ်စနစ် ထည့်သွင်းပါမယ်။";
+  "ဂိမ်းစမ်းသပ်မှု အောင်မြင်ပါပြီ။ နောက်အဆင့်မှာ ဂိမ်းစည်းမျဉ်းနှင့် ရလဒ်စနစ် ထည့်သွင်းပါမယ်။";
+
 }
 
+// =====================
 // EXIT ROOM
+// =====================
 
 function backToRooms(){
+
+ // Release selected seat if game started
 
  if(gameStarted && mySeat !== null){
 
   occupiedSeats[currentRoom] =
    occupiedSeats[currentRoom].filter(
-    seat => seat !== mySeat
+    function(seat){
+     return seat !== mySeat;
+    }
    );
+
  }
+
+ // Refund room fee
 
  coins += currentFee;
 
+ // Reset player data
+
  currentRoom = 0;
  currentFee = 0;
+
  mySeat = null;
  gameStarted = false;
 
  updateCoins();
+ updateRoomCounts();
+
  showPage(roomPage);
+
 }
 
-// BUTTON EVENTS
-
-document.querySelectorAll("[data-room]").forEach(button=>{
-
- button.addEventListener("click",function(){
-
-  const number = Number(this.dataset.room);
-  enterRoom(number);
-
- });
-
-});
-
-startButton.addEventListener("click",startGame);
-
-document.getElementById("playButton")
- .addEventListener("click",playRound);
-
-document.getElementById("backRooms1")
- .addEventListener("click",backToRooms);
-
-document.getElementById("backRooms2")
- .addEventListener("click",backToRooms);
-
+// =====================
 // INITIALIZE
+// =====================
 
 updateCoins();
+updateRoomCounts();
 
 </script>
 
